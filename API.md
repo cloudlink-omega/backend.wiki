@@ -83,3 +83,114 @@ Validation failed:
 email: required
 password: required
 ```
+
+# Writing to a save slot
+## Request
+### URL
+`POST /api/v0/save`
+
+### Body
+Use `application/json`.
+```js
+{
+    "save_data": string, // Contents to save
+    "save_slot": int, // 1-10
+    "token": string, // Session token
+    "ugi: string, // Selected game to save to
+}
+```
+
+### Requirements
+* Token must be valid.
+* Save slot # must be a number between 1 and 10.
+* Save data must not be larger than 10,000 characters.
+
+## Response
+### Successful
+#### Code
+`200 OK`
+
+#### Output body
+```
+OK
+```
+
+### Invalid session or expired token
+#### Code
+`401 Unauthorized`
+
+#### Example body
+```
+session not found
+```
+or
+```
+Session token has expired.
+```
+
+### Validation error
+#### Code
+`400 Bad Request`
+
+#### Example body
+```
+Validation failed:
+ugi: required
+token: required
+save_data: required
+save_slot: required
+```
+
+# Reading from a save slot
+## Request
+### URL
+`POST /api/v0/load`
+
+### Body
+Use `application/json`.
+```js
+{
+    "save_slot": int, // 1-10
+    "token": string, // Session token
+    "ugi: string, // Selected game to load from
+}
+```
+
+### Requirements
+* Token must be valid.
+* Save slot # must be a number between 1 and 10.
+
+## Response
+### Successful
+#### Code
+`200 OK`
+
+#### Output body
+```
+(contents of save slot)
+```
+
+### Invalid session or expired token
+#### Code
+`401 Unauthorized`
+
+#### Example body
+```
+session not found
+```
+or
+```
+Session token has expired.
+```
+
+### Validation error
+#### Code
+`400 Bad Request`
+
+#### Example body
+```
+Validation failed:
+ugi: required
+token: required
+save_slot: required
+```
