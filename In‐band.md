@@ -7,10 +7,11 @@ If the lobby has server-side relay enabled, a new peer called `relay` will conne
 
 ```js
 {
-	opcode: string, // See in-band opcodes
-	payload: any, // Message data
+    opcode: string, // See in-band opcodes
+    payload: any, // Message data
     recipient: string, // Requires server-side relay to be enabled by the lobby host. This argument will be used by the "relay" peer.
     origin: string, // Do not set manually; It is set by the "relay" peer. Returns the player ID that the message was relayed from.
+    channel: string, // If you are sending a message to the server-side relay, this will be specified for tracking purposes on the client side.
 }
 ```
 
@@ -19,20 +20,17 @@ If the lobby has server-side relay enabled, a new peer called `relay` will conne
 
 | Opcode | Description |
 |--------|-------------|
-| G_MSG | An implied insecure multicast message. |
-| G_VAR | An implied insecure multicast variable. |
-| G_LIST | An implied insecure multicast networked list. |
-| P_MSG | An implied secure unicast message. |
-| P_VAR | An implied secure unicast variable. |
-| P_LIST | An implied secure unicast networked list. |
-
-## Encryption support
-CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE64. As specified in the signaling protocol spec, this is an optional (but recommended) feature to specify when configuring your session as a lobby host or peer. **If a public key wasn't specified during setup, it is not recommended to use `P_MSG`, `P_VAR` or `P_LIST`.**
+| G_MSG | An implied multicast message. |
+| G_VAR | An implied multicast variable. |
+| G_LIST | An implied multicast networked list. |
+| P_MSG | An implied unicast message. |
+| P_VAR | An implied unicast variable. |
+| P_LIST | An implied unicast networked list. |
 
 # Opcode-specific syntax
 
 ## `G_MSG`
-`G_MSG` is an implied insecure broadcast message, intended for sharing messages to all peers.
+`G_MSG` is an implied broadcast message, intended for sharing messages to all peers.
 ```js
 {
 	opcode: "G_MSG",
@@ -41,7 +39,7 @@ CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE6
 ```
 
 ## `G_VAR`
-`G_VAR` is an implied insecure broadcast message, intended for sharing variables to all peers.
+`G_VAR` is an implied broadcast message, intended for sharing variables to all peers.
 ```js
 {
 	opcode: "G_VAR",
@@ -53,7 +51,7 @@ CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE6
 ```
 
 ## `G_LIST`
-`G_LIST` is an implied insecure broadcast message, intended for sharing networked lists to all peers.
+`G_LIST` is an implied broadcast message, intended for sharing networked lists to all peers.
 ```js
 {
 	opcode: "G_LIST",
@@ -65,7 +63,7 @@ CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE6
 ```
 
 ## `P_MSG`
-`P_MSG` is an implied secure unicast message, intended for sending messages to specific peers. **Providing a public key to the signaling server on setup before sending this message is required for security.**
+`P_MSG` is an implied unicast message, intended for sending messages to specific peers.
 
 ```js
 {
@@ -75,27 +73,27 @@ CL5 utilizes ECDH-P256-AES-GCM cryptography. Public keys are based on SPKI-BASE6
 ```
 
 ## `P_VAR`
-`P_VAR` is an implied secure unicast message, intended for sending variables to specific peers. **Providing a public key to the signaling server on setup before sending this message is required for security.**
+`P_VAR` is an implied unicast message, intended for sending variables to specific peers.
 
 ```js
 {
 	opcode: "P_VAR",
 	payload: {
 		name: string, // Name of the variable to update.
-		data: { ... }, // Should be encrypted with peer's public key.
+		data: { ... },
 	}
 }
 ```
 
 ## `P_LIST`
-`P_LIST` is an implied secure unicast message, intended for sending networked lists to specific peers. **Providing a public key to the signaling server on setup before sending this message is required for security.**
+`P_LIST` is an implied unicast message, intended for sending networked lists to specific peers.
 
 ```js
 {
 	opcode: "P_LIST",
 	payload: {
 		name: string, // Name of the networked list to update.
-		data: [ ... ], // Should be encrypted with peer's public key.
+		data: [ ... ],
 	}
 }
 ```
