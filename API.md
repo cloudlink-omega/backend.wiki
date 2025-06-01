@@ -1,12 +1,11 @@
 # API
-The CloudLink Omega API utilizes simple REST requests that are either `application/json` or `text/plain` requests/responses.
+All requests will start at https://omega.mikedev101.cc/.
 
-The public CLΩ API server is available at `https://omega.mikedev101.cc/api/v0`.
-
+# V0
 # Creating an account
 ## Request
 ### URL
-`POST /api/v0/register`
+`POST /accounts/api/v0/register`
 
 ### Body
 Use `application/json`.
@@ -48,7 +47,7 @@ email: required
 # Logging in / getting a session token
 ## Request
 ### URL
-`POST /api/v0/login`
+`POST /accounts/api/v0/login`
 
 ### Body
 Use `application/json`.
